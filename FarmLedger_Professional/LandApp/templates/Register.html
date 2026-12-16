@@ -1,0 +1,208 @@
+{% load static %}
+<html>
+<head>
+<title>Farmledger - Register</title>
+<meta charset="utf-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script>
+ function checkEmail(t3) {
+	if (/^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$/.test(t3)){
+		return (true)
+	}
+	alert("Invalid E-mail Address! Please re-enter.")
+	return (false);
+}
+function validate(){
+	var x=document.forms["f1"]["t1"].value;
+	var y=document.forms["f1"]["t2"].value;
+	var contact=document.forms["f1"]["t3"].value;
+	var email=document.forms["f1"]["t4"].value;
+	var address=document.forms["f1"]["t5"].value;
+	
+	if(x == null || x==""){
+		alert("Username must be enter");
+		document.f1.t1.focus();
+		return false;
+	}
+	if(y == null || y==""){
+		alert("Password must be enter");
+		document.f1.t2.focus();
+		return false;
+	}
+	if(contact==0){
+		alert("Please enter contact no");
+		document.f1.t3.focus();
+		return false;
+	}
+	if(isNaN(contact)){
+		alert("Contact no must be numeric");
+		document.f1.t3.focus();
+		return false;
+	}
+	if(contact.length != 10){
+		alert("Contact number must be 10 digits long");
+		document.f1.t3.focus();
+		return false;
+	}
+	if(email==0){
+		alert("Please Enter Email ID");
+		document.f1.t4.focus();
+		return false;
+	}
+	if(!checkEmail(email)){
+		document.f1.t4.focus();
+		return false;
+	}
+	if(address == null || address==""){
+		alert("Address must be enter");
+		document.f1.t5.focus();
+		return false;
+	}
+	return true;
+}
+</script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2ecc71);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-height:100vh;
+    color:white;
+}
+
+/* ✅ NAVBAR STYLE ADDED */
+.navbar{
+    width:100%;
+    background:#1B5E20;
+    padding:15px 0;
+    text-align:center;
+}
+
+.navbar a{
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.navbar a:hover{
+    color:#FFD54F;
+    transform:scale(1.1);
+}
+
+.form-container{
+    margin-top:40px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    width:400px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    animation:fadeIn 1.2s ease-in-out;
+}
+
+.form-container h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0 18px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+input:focus, select:focus{
+    box-shadow:0 0 10px #2ecc71;
+    transform:scale(1.02);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#2ecc71;
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#27ae60;
+    transform:scale(1.05);
+}
+
+.message{
+    text-align:center;
+    margin-bottom:15px;
+    font-weight:500;
+    color:#ffd54f;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR ADDED HERE -->
+<div class="navbar">
+    <a href="{% url 'index' %}">🏠 Home</a>
+    <a href="{% url 'BuyerLogin' %}">Buyer Login</a>
+    <a href="{% url 'SellerLogin' %}">Seller Login</a>
+</div>
+
+<div class="form-container">
+<h2>🌿 New User Signup</h2>
+
+<div class="message">{% for message in messages %}{{ message }}<br>{% endfor %}{{ data }}</div>
+
+<!-- ✅ Show form only if account NOT created -->
+{% if not "Signup Process Completed" in data %}
+<form name="f1" method="post" action="{% url 'RegisterAction' %}" onsubmit="return validate()">
+{% csrf_token %}
+
+<label>Username</label>
+<input type="text" name="t1">
+
+<label>Password</label>
+<input type="password" name="t2">
+
+<label>Contact Number</label>
+<input type="text" name="t3">
+
+<label>Email ID</label>
+<input type="text" name="t4">
+
+<label>User Type</label>
+<select name="t5">
+<option value="Buyer">Buyer</option>
+<option value="Seller">Seller</option>
+</select>
+
+<button type="submit">Create Account</button>
+
+</form>
+{% endif %}
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,131 @@
+{% load static %}
+<html>
+<head>
+<title>Farmledger</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8" />
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2ecc71);
+    color: #fff;
+}
+
+/* HEADER */
+#header {
+    text-align: center;
+    padding: 25px;
+    font-size: 22px;
+    font-weight: 600;
+    background: rgba(0,0,0,0.3);
+    backdrop-filter: blur(10px);
+}
+
+/* NAVBAR */
+#menu {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+#menu ul {
+    list-style: none;
+    padding: 15px 30px;
+    display: flex;
+    gap: 25px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 50px;
+    backdrop-filter: blur(10px);
+}
+
+#menu ul li a {
+    text-decoration: none;
+    color: #fff;
+    font-weight: 500;
+    padding: 10px 18px;
+    border-radius: 25px;
+    transition: 0.3s ease;
+}
+
+/* HOVER EFFECT */
+#menu ul li a:hover {
+    background: #2ecc71;
+    color: #000;
+    transform: scale(1.05);
+}
+
+/* MAIN CONTENT */
+.content {
+    text-align: center;
+    margin-top: 80px;
+    animation: fadeIn 1.5s ease-in-out;
+}
+
+.content h2 {
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.content p {
+    font-size: 16px;
+    width: 60%;
+    margin: auto;
+    line-height: 1.6;
+    color: #e0e0e0;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width: 768px) {
+    #menu ul {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .content p {
+        width: 90%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="header">
+    Farmledger: A Decentralized Land Registration System for AI-Driven Agriculture
+</div>
+
+<div id="menu">
+    <ul>
+        <li><a href="{% url 'index' %}">Home</a></li>
+        <li><a href="{% url 'BuyerLogin' %}">Buyer Login</a></li>
+        <li><a href="{% url 'SellerLogin' %}">Seller Login</a></li>
+        <li><a href="{% url 'Register' %}">New User Signup</a></li>
+    </ul>
+</div>
+
+<div class="content">
+    <h2>Welcome to Farmledger 🌿</h2>
+    <p>
+        An academic prototype exploring transparent land-registration workflows 
+        using Django, Ethereum smart-contract concepts, IPFS and machine-learning research. This prototype demonstrates the workflow; 
+        external blockchain/IPFS and trained AI services require separate configuration.
+    </p>
+</div>
+
+</body>
+</html>

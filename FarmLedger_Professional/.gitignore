@@ -1,0 +1,35 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.venv/
+venv/
+env/
+
+# Django / local data
+*.sqlite3
+staticfiles/
+media/
+.env
+
+# Model outputs and generated artifacts
+model/*.npy
+model/*.h5
+model/*.hdf5
+model/*.pckl
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Runtime uploads and collected assets
+media/
+staticfiles/
+*.log
+
+# Local database
+db.sqlite3

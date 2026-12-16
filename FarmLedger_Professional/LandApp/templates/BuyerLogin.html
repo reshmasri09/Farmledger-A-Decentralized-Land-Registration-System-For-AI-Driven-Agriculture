@@ -1,0 +1,154 @@
+{% load static %}
+<html>
+<head>
+<title>Farmledger - Buyer Login</title>
+<meta charset="utf-8">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<script>
+function validate(){
+	var x=document.forms["f1"]["username"].value;
+	var y=document.forms["f1"]["password"].value;
+	
+	if(x == null || x==""){
+		alert("Username must be enter");
+		document.f1.username.focus();
+		return false;
+	}
+	if(y == null || y==""){
+		alert("Password must be enter");
+		document.f1.password.focus();
+		return false;
+	}
+	return true;
+}
+</script>
+
+<style>
+body{
+    margin:0;
+    font-family:'Poppins',sans-serif;
+    background:linear-gradient(135deg,#0f2027,#203a43,#2ecc71);
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    color:white;
+}
+
+/* ✅ TOP NAVBAR */
+.top-navbar{
+    width:100%;
+    background:#1B5E20;
+    padding:15px 0;
+    text-align:center;
+}
+
+.top-navbar a{
+    color:white;
+    text-decoration:none;
+    margin:0 20px;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.top-navbar a:hover{
+    color:#FFD54F;
+    transform:scale(1.1);
+}
+
+/* Form Card */
+.form-container{
+    margin-top:60px;
+    background:rgba(255,255,255,0.08);
+    backdrop-filter:blur(12px);
+    padding:40px;
+    border-radius:20px;
+    width:350px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.4);
+    animation:fadeIn 1.2s ease-in-out;
+}
+
+.form-container h2{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+input{
+    width:100%;
+    padding:10px;
+    margin:10px 0 18px 0;
+    border:none;
+    border-radius:8px;
+    outline:none;
+    font-size:14px;
+    transition:0.3s;
+}
+
+input:focus{
+    box-shadow:0 0 10px #2ecc71;
+    transform:scale(1.02);
+}
+
+button{
+    width:100%;
+    padding:12px;
+    border:none;
+    border-radius:25px;
+    background:#2ecc71;
+    color:black;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover{
+    background:#27ae60;
+    transform:scale(1.05);
+}
+
+.message{
+    text-align:center;
+    margin-bottom:15px;
+    font-weight:500;
+    color:#ffd54f;
+}
+
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ✅ NAVBAR ADDED -->
+<div class="top-navbar">
+    <a href="{% url 'index' %}">🏠 Home</a>
+    <a href="{% url 'SellerLogin' %}">Seller Login</a>
+    <a href="{% url 'Register' %}">Register</a>
+</div>
+
+<div class="form-container">
+<h2>🌾 Buyer Login</h2>
+
+<div class="message">{% for message in messages %}{{ message }}<br>{% endfor %}{{ data }}</div>
+
+<form name="f1" method="post" action="{% url 'BuyerLoginAction' %}" onsubmit="return validate()">
+{% csrf_token %}
+
+<label>Username</label>
+<input type="text" name="username">
+
+<label>Password</label>
+<input type="password" name="password">
+
+<button type="submit">Login</button>
+
+</form>
+</div>
+
+</body>
+</html>
