@@ -97,4 +97,18 @@ These components represent the broader project architecture and development work
 
 The currently tested Django workflow uses SQLite for records and local file storage for uploaded documents.
 
-The original AI model artifacts and live Ethereum/IPFS service connections require additional restoration and integration. Therefore, actual AI prediction, Ethereum transactions, and
+The original AI model artifacts and live Ethereum/IPFS service connections require additional restoration and integration. Therefore, actual AI prediction, Ethereum transactions, and IPFS uploads are not currently claimed as operational features.
+
+## 🔐 Security Considerations
+
+This project is an academic implementation and is not intended for production land registration. The original smart contract requires security improvements before real-world deployment.
+
+## 👩‍💻 Project
+
+**Project Name:** FarmLedger  
+**Category:** Final Year Major Project  
+**Domain:** Blockchain & Artificial Intelligence  
+**Repository:** [FarmLedger on GitHub](https://github.com/reshmasri09/Farmledger-A-Decentralized-Land-Registration-System-For-AI-Driven-Agriculture)
+
+---
+*Developed as a Final Year Major Project.*
